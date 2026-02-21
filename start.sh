@@ -12,7 +12,7 @@ python3 --version || { echo "❌ Python 3 required"; exit 1; }
 # 2. Install dependencies
 echo ""
 echo "📦 Installing Python dependencies..."
-pip install -r requirements.txt --quiet
+pip3 install -r requirements.txt --quiet
 
 # 3. Start Docker services
 echo ""
@@ -24,12 +24,12 @@ sleep 8
 # 4. Initialize RAG knowledge base
 echo ""
 echo "📚 Initializing RAG knowledge base..."
-PYTHONPATH=. python rag/init_rag.py
+PYTHONPATH=. python3 rag/init_rag.py
 
 # 5. Start FastAPI backend (background)
 echo ""
 echo "🚀 Starting FastAPI backend on port 8080..."
-PYTHONPATH=. uvicorn backend.app:app --host 0.0.0.0 --port 8080 --reload &
+PYTHONPATH=. python3 -m uvicorn backend.app:app --host 0.0.0.0 --port 8080 --reload &
 BACKEND_PID=$!
 echo "   Backend PID: $BACKEND_PID"
 sleep 4
@@ -50,4 +50,4 @@ echo "   manager1 / password  → Approve/Reject"
 echo "   auditor1 / password  → View Audit Trail"
 echo "======================================"
 echo ""
-PYTHONPATH=. streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0
+PYTHONPATH=. python3 -m streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0
